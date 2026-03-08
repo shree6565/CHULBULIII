@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinCoach AI - Smart Financial Coaching</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">FinCoach<span class="highlight">AI</span></div>
+    <div class="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <button class="btn-login" id="loginBtn">Login</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Make Smarter Money Moves with Confidence</h1>
+      <p>Your personal AI financial coach. Get investment guidance, set goals, understand risk, and chat with our intelligent assistant anytime.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" id="startCoachingBtn">Start Coaching</button>
+        <button class="btn-secondary" id="learnMoreBtn">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-visual">
+        <h3>Portfolio Growth</h3>
+        <div class="chart">
+          <div class="bar" style="height: 40%"></div>
+          <div class="bar" style="height: 55%"></div>
+          <div class="bar" style="height: 50%"></div>
+          <div class="bar" style="height: 70%"></div>
+          <div class="bar" style="height: 85%"></div>
+          <div class="bar" style="height: 95%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2>Why Choose FinCoach AI?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">💡</div>
+        <h3>Investment Guidance</h3>
+        <p>Learn about index funds, bonds, ETFs, stocks, and build a diversified portfolio.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎯</div>
+        <h3>Goal Planning</h3>
+        <p>Set and track financial goals: retirement, emergency fund, education, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🛡️</div>
+        <h3>Risk Assessment</h3>
+        <p>Understand your risk tolerance and align investments with your time horizon.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤖</div>
+        <h3>AI Chatbot</h3>
+        <p>24/7 intelligent assistant to answer questions and resolve login issues.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard (Hidden by default) -->
+  <section class="dashboard" id="dashboard" style="display: none;">
+    <div class="dashboard-header">
+      <h2>Welcome, <span id="userName">User</span>!</h2>
+      <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <h3>Portfolio Snapshot</h3>
+        <ul>
+          <li>Index Funds: 40%</li>
+          <li>Bonds: 20%</li>
+          <li>ETFs: 25%</li>
+          <li>Cash: 15%</li>
+        </ul>
+      </div>
+      <div class="dashboard-card">
+        <h3>Recommendations</h3>
+        <p>Rebalance quarterly. Build 6-month emergency fund. Consider low-cost diversified ETFs.</p>
+      </div>
+      <div class="dashboard-card">
+        <h3>Learning Resources</h3>
+        <p>Topics: Dollar-cost averaging, tax-efficient investing, portfolio strategies.</p>
+      </div>
+      <div class="dashboard-card">
+        <h3>AI Coach</h3>
+        <p>Have questions? Chat with our AI assistant.</p>
+        <button class="btn-primary" id="openChatBtn">Open Chat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Sign In to FinCoach AI</h3>
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group" id="nameGroup" style="display: none;">
+          <label>Name (Optional)</label>
+          <input type="text" id="nameInput" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="emailInput" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="passwordInput" placeholder="Minimum 6 characters" required minlength="6">
+        </div>
+        <button type="submit" class="btn-primary" id="submitBtn">Sign In</button>
+        <p style="text-align: center; margin-top: 15px;">
+          <a href="#" id="toggleAuth" style="color: #4facfe; text-decoration: none;">Don't have an account? Sign up</a>
+        </p>
+        <p class="disclaimer">Educational guidance only. Not financial advice.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chatbot Widget -->
+  <div class="chatbot-widget">
+    <button class="chat-toggle" id="chatToggle">💬 Chat</button>
+    <div class="chat-window" id="chatWindow" style="display: none;">
+      <div class="chat-header">
+        <span>FinCoach AI</span>
+        <button class="chat-close" id="chatCloseBtn">&times;</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-input" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask about investing, goals, login..." autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 FinCoach AI. For educational purposes only. Not financial advice.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
